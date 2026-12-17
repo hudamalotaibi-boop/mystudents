@@ -51,8 +51,26 @@ function renderQuestion(){state.questionIndex=questionIndex;save();const saved=s
 function qInputValue(index,saved){return questions[index]?.input?(saved?.value||null):(saved?.choice??null)}
 document.getElementById('prevQuestion').onclick=()=>{if(questionIndex>0){questionIndex--;renderQuestion()}};document.getElementById('nextQuestion').onclick=()=>{if(questionIndex<questions.length-1){questionIndex++;renderQuestion()}else finishDiagnostic()};
 function finishDiagnostic(){const correct=score(),level=levelFor(correct);state.diagnosticLevel=level;state.elapsed=Math.max(1,Math.round((Date.now()-(state.startedAt||Date.now()))/60000));save();go('path');toast(`اكتمل التشخيص: ${correct} من ${questions.length}`)}
+function renderPathLesson(level){
+ const lessons={
+  beginner:{title:'تمهيد مبسط: تعرفي على HTML',intro:'شاهدي الفكرة أولًا، ثم قارني الكود بنتيجته، وبعدها جرّبي بنفسك.',cards:[
+   {stage:'المحسوس',title:'وسوم تعرفينها',body:'تخيلي الوسم بطاقة تحدد نوع الجزء الذي تضيفينه إلى الصفحة.',tags:['<h1> عنوان رئيسي','<p> فقرة','<a> رابط']},
+   {stage:'المصور',title:'الكود وما يظهر',body:'يحوّل المتصفح الوسوم إلى محتوى مقروء.',code:'<h1>صفحتي</h1>\n<p>أتعلم HTML</p>',preview:['صفحتي','أتعلم HTML']},
+   {stage:'المجرد',title:'الفكرة التي تكتبينها',body:'عنصر HTML يتكون غالبًا من وسم فتح، ومحتوى، ووسم إغلاق. ضعي المحتوى داخل body.'}
+  ]},
+  intermediate:{title:'مراجعة سريعة قبل التطبيق',intro:'راجعي طريقة بناء الوسوم وإغلاقها، ثم انتقلي إلى التصحيح والتطبيق.',cards:[
+   {stage:'المحسوس',title:'قارني الفتح والإغلاق',body:'وسم الإغلاق يطابق اسم وسم الفتح وتسبقه شرطة مائلة.',tags:['<p> فتح الفقرة','</p> إغلاق الفقرة']},
+   {stage:'المصور',title:'من السطر إلى النتيجة',body:'عند إغلاق الفقرة بصورة صحيحة، يعرض المتصفح نصًا مكتملًا ضمن فقرة.',code:'<p>أتعلم HTML</p>',preview:['أتعلم HTML']},
+   {stage:'المجرد',title:'قاعدة التصحيح',body:'تحققي من ثلاثة أشياء: اسم الوسم، وجود الشرطة المائلة في الإغلاق، وترتيب العناصر داخل الصفحة.'}
+  ]}
+ };
+ const lesson=lessons[level];if(!lesson){document.getElementById('pathLesson').classList.add('hidden');return}
+ document.getElementById('pathLesson').classList.remove('hidden');
+ document.getElementById('pathLesson').innerHTML=`<div class="lesson-heading"><span class="eyebrow">قبل الأنشطة المقترحة</span><h2>${lesson.title}</h2><p>${lesson.intro}</p></div><div class="lesson-grid">${lesson.cards.map(card=>`<article class="lesson-card"><span class="lesson-stage">${card.stage}</span><h3>${card.title}</h3><p>${card.body}</p>${card.tags?`<div class="lesson-tags">${card.tags.map(tag=>`<span dir="ltr">${escapeHTML(tag)}</span>`).join('')}</div>`:''}${card.code?`<pre class="lesson-code"><code dir="ltr">${escapeHTML(card.code)}</code></pre><div class="lesson-preview"><span>معاينة المتصفح</span>${card.preview.map((line,i)=>i===0&&level==='beginner'?`<strong>${escapeHTML(line)}</strong>`:`<p>${escapeHTML(line)}</p>`).join('')}</div>`:''}</article>`).join('')}</div>`
+}
 function renderPath(){
  const level=state.diagnosticLevel||levelFor(score()),levelWord=labelLevel(level),list=activities[level];
+ renderPathLesson(level);
  document.getElementById('pathTitle').textContent=`مسار ${levelWord} يناسبك`;
  document.getElementById('pathIntro').textContent=level==='beginner'?'سنبدأ بالمفاهيم والهيكل الأساسي، ثم ننتقل تدريجيًا إلى كتابة الكود.':level==='intermediate'?'لديك أساس جيد. ستتدربين على تطبيق الوسوم وتصحيح الأخطاء وبناء صفحة.':'أظهرتِ إتقانًا جيدًا. استعدي لتحليل المقاطع وإنشاء صفحة تجمع عدة عناصر.';
  const badge=document.getElementById('levelBadge');badge.textContent=levelWord;badge.className=`level-badge ${level}`;
