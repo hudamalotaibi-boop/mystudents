@@ -5,3 +5,15 @@
 @media print{body{background:white}.topbar,.journey,footer,.results-actions,.local-note{display:none!important}.page{max-width:none;padding:0;display:none!important}#results{display:block!important}.result-card,.report-box,.recommendation{box-shadow:none;break-inside:avoid}.review-box{display:none}}
 
 .answer-counts{display:flex;gap:12px;margin-top:4px}.answer-counts small{font-size:10px;color:#85869a;display:inline-flex;align-items:center;gap:4px}.answer-counts small:first-child b{color:#18856e}.answer-counts small:last-child b{color:#ba7955}
+
+/* شرح تمهيدي متدرج قبل أنشطة المسارين المبتدئ والمتوسط */
+.path-lesson{margin:25px 0 12px;padding:20px;background:linear-gradient(135deg,#fff 0%,#f8f7ff 100%)}
+.lesson-heading{margin-bottom:14px}.lesson-heading h2{font-size:19px;margin:5px 0}.lesson-heading p,.lesson-card p{font-size:12px;line-height:1.8;color:#777990;margin:4px 0 10px}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.lesson-card{border:1px solid #ececf5;border-radius:13px;background:#fff;padding:14px;min-width:0}
+.lesson-stage{display:inline-block;padding:3px 9px;border-radius:20px;background:#f1efff;color:#6b58bc;font-size:10px}
+.lesson-card h3{font-size:13px;margin:8px 0 4px}
+.lesson-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lesson-tags span{direction:ltr;unicode-bidi:isolate;padding:6px 8px;border-radius:8px;background:#f3f4ff;color:#5355a0;font:11px ui-monospace,monospace}
+.lesson-code{white-space:pre-wrap;direction:ltr;text-align:left;border-radius:9px;background:#25283b;color:#e1e4ff;padding:10px;font:11px/1.8 ui-monospace,monospace;overflow:auto}
+.lesson-preview{border:1px solid #e7e8ef;border-radius:9px;background:#fff;padding:9px 11px;color:#42445f;font-size:12px}.lesson-preview>span{display:block;color:#999aac;font-size:9px;margin-bottom:5px}.lesson-preview strong{display:block;font-size:16px}.lesson-preview p{margin:3px 0;color:#55576e}
+@media(max-width:760px){.lesson-grid{grid-template-columns:1fr}.lesson-card{padding:13px}}
