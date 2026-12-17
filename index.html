@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8ff">
   <title>رحلتي في تعلم HTML</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -58,12 +58,12 @@
       <div class="activity-detail panel hidden" id="activityDetail"></div>
       <div class="editor-section panel"><div class="editor-heading"><div><span class="eyebrow">مختبر التجربة</span><h2>محرر HTML</h2><p>اكتبي كودًا بسيطًا وشاهدي النتيجة. يعمل العرض داخل إطار معزول دون تشغيل JavaScript.</p></div><span class="editor-icon">&lt;/&gt;</span></div><div class="editor-actions"><button class="btn small soft" id="loadExample">حمّلي مثالًا</button><button class="btn small soft" id="showHint">إظهار تلميح</button><button class="btn small ghost" id="clearCode">مسح الكود</button><button class="btn small primary" id="runCode">تشغيل ▶</button></div><div class="editor-grid"><div><label for="codeInput">اكتبي الكود هنا</label><textarea id="codeInput" spellcheck="false" dir="ltr" aria-label="محرر كود HTML"></textarea><div id="editorMessage" class="editor-message" aria-live="polite">تلميح: ابدئي بوسم &lt;h1&gt; لكتابة عنوان.</div></div><div><label>معاينة المتصفح</label><iframe id="previewFrame" title="معاينة صفحة HTML" sandbox="" referrerpolicy="no-referrer"></iframe></div></div></div>
       <div class="group-task panel"><div><span class="eyebrow">اختياري · تعلم تعاوني</span><h2>صفحة تعريف بفريقكن</h2><p>تعاونن على صفحة تعريفية قصيرة باستخدام أمثلة HTML التي تدربتن عليها.</p></div><div class="roles"><span>✎ كاتبة المحتوى</span><span>&lt;/&gt; كاتبة الكود</span><span>◉ مختبرة الصفحة</span><span>✓ مراجعة الأخطاء</span></div><details><summary>بطاقة تقييم الفريق</summary><ul><li>تتضمن الصفحة عنوانًا وفقرة.</li><li>استخدم الفريق الوسوم المفتوحة والمغلقة بصورة مناسبة.</li><li>اختبر الفريق النتيجة وراجع الأخطاء معًا.</li></ul></details></div>
-      <div class="path-footer"><button class="btn soft" id="resetPath">إعادة التقويم</button><button class="btn primary" id="viewResults">عرض تقرير تعلمي <span>←</span></button></div>
+      <div class="path-footer"><button class="btn soft" id="resetPath">إعادة التقويم</button><button class="btn primary" id="viewResults" disabled>عرض التقرير النهائي <span>←</span></button></div><p class="report-gate" id="reportGateMessage" aria-live="polite">أنجزي الأنشطة الأربعة لفتح التقرير.</p>
     </section>
 
     <section id="results" class="page">
       <div class="results-heading"><div><span class="eyebrow">أحسنتِ إتمام الرحلة</span><h1>تقرير تعلمك</h1><p id="reportStudent"></p></div><div class="mastery-ring" id="masteryRing"><div><b id="masteryPercent">٠٪</b><span>الإتقان</span></div></div></div>
-      <div class="result-cards"><article class="result-card"><span>الدرجة</span><b id="reportScore">٠ / ٨</b><div class="answer-counts"><small>صحيحة <b id="reportCorrect">٠</b></small><small>خاطئة <b id="reportWrong">٠</b></small></div></article><article class="result-card"><span>مستواك</span><b id="reportLevel">مبتدئ</b></article><article class="result-card"><span>المحاولات</span><b id="reportAttempts">٠</b></article><article class="result-card"><span>الوقت المستغرق</span><b id="reportTime">—</b></article></div>
+      <div class="result-cards"><article class="result-card"><span>الدرجة النهائية</span><b id="reportScore">٠ / ١٢</b><div class="answer-counts"><small>صحيحة <b id="reportCorrect">٠</b></small><small>خاطئة <b id="reportWrong">٠</b></small></div><div class="score-sources"><span id="reportDiagnosticScore">التشخيص ٠ / ٨</span><span id="reportActivityScore">الأنشطة ٠ / ٤</span></div></article><article class="result-card"><span>مستواك</span><b id="reportLevel">مبتدئ</b></article><article class="result-card"><span>المحاولات</span><b id="reportAttempts">٠</b></article><article class="result-card"><span>الوقت المستغرق</span><b id="reportTime">—</b></article></div>
       <div class="report-grid"><article class="report-box"><h2>مهارات تتقنينها <span class="good-dot"></span></h2><ul id="strengthList"></ul></article><article class="report-box"><h2>مهارات تحتاج مراجعة <span class="review-dot"></span></h2><ul id="reviewList"></ul></article></div>
       <div class="recommendation panel"><span>✦</span><div><h2>خطوتك القادمة</h2><p id="recommendationText"></p></div></div>
       <details class="review-box"><summary>مراجعة إجابات التشخيص</summary><div id="reviewAnswers"></div></details>
@@ -73,6 +73,6 @@
   </main>
   <footer><span>رحلتك في تعلم HTML</span><span>إعداد المعلمة: هدى العتيبي</span><span>تعلمي، جرّبي، أبدعي ✦</span></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
